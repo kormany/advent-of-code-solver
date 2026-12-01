@@ -5,26 +5,31 @@ const match = window.location.pathname.match(
 );
 
 const puzzle = document.querySelector("article.day-desc");
+const loggedIn = document.querySelector("header .user") !== null;
 
 if (match && puzzle) {
-    const year = Number(match[1]);
-    const day = Number(match[2]);
-
-    const part = Number(
-        document.querySelector('input[name="level"]')?.value
-    ) || null;
-
-    const completed = part === null &&
-        document.querySelector(".day-success") !== null;
-    
-    if (completed) {
-        console.log("Both puzzle parts have already been solved.");
+    if (!loggedIn) {
+        console.log("The user is not logged in.");
     } else {
-        console.log("Puzzle detected:", {
-            year,
-            day,
-            part
-        });
+        const year = Number(match[1]);
+        const day = Number(match[2]);
+
+        const part = Number(
+            document.querySelector('input[name="level"]')?.value
+        ) || null;
+
+        const completed = part === null &&
+            document.querySelector(".day-success") !== null;
+
+        if (completed) {
+            console.log("Both puzzle parts have already been solved.");
+        } else {
+            console.log("Puzzle detected:", {
+                year,
+                day,
+                part
+            });
+        }
     }
 } else {
     console.log("No puzzle detected on the current page.");
