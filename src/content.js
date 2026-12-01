@@ -40,6 +40,8 @@ async function main() {
     const result = await solver(input);
 
     console.log("Puzzle result:", result);
+
+    insertAnswer(result);
 }
 
 main().catch(error => {

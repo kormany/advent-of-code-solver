@@ -14,14 +14,15 @@ A browser extension that automatically solves [Advent of Code](https://adventofc
 - Automatic solver selection
 - Automatic solver execution
 - Answer logging
+- Automatic answer insertion
 
 ## Implemented Solutions
 
 ### 2026
 
 | Day | Part 1 | Part 2 | Source Code |
-| --- | --- | --- | --- |
-| [Day 1](https://adventofcode.com/2026/day/1) | ✅ | ❌ | [day01.js](src/year2026/day01.js) |
+|---|:------:|:------:|--------|
+| [Day 1](https://adventofcode.com/2026/day/1) | ✓ | ✗ | [day01.js](src/year2026/day01.js) |
 
 ## Installation
 

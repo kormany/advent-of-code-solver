@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Advent of Code Solver",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": "Automatically solve Advent of Code puzzles using built-in algorithms.",
     "permissions": ["storage"],
     "content_scripts": [
@@ -11,6 +11,7 @@
                 "src/core/puzzleDetector.js",
                 "src/core/inputManager.js",
                 "src/core/solverRegistry.js",
+                "src/core/answerManager.js",
                 "src/year2026/day01.js",
                 "src/content.js"
             ],
