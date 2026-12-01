@@ -7,7 +7,11 @@
     "content_scripts": [
         {
             "matches": ["https://adventofcode.com/*"],
-            "js": ["content.js"],
+            "js": [
+                "src/core/puzzleDetector.js",
+                "src/core/inputManager.js",
+                "src/content.js"
+            ],
             "run_at": "document_idle"
         }
     ]
