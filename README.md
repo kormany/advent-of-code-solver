@@ -1,6 +1,6 @@
 # Advent of Code Solver
 
-A browser extension that automatically solves Advent of Code puzzles using built-in algorithms.
+A browser extension that automatically solves Advent of Code puzzles using built-in JavaScript solutions.
 
 ## Features
 

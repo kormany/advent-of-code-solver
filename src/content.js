@@ -28,9 +28,18 @@ async function main() {
         part
     });
 
+    const solver = getSolver(year, day, part);
+
+    if (!solver) {
+        console.log("No solver available for this puzzle.");
+        return;
+    }
+
     const input = await getPuzzleInput(year, day, user);
 
-    console.log("Puzzle input length:", input.length);
+    const result = await solver(input);
+
+    console.log("Puzzle result:", result);
 }
 
 main().catch(error => {
