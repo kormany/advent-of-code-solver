@@ -1,12 +1,15 @@
 # Advent of Code Solver
 
-Automatically solve Advent of Code puzzles using built-in algorithms.
+A browser extension that automatically solves Advent of Code puzzles using built-in algorithms.
 
 ## Features
 
 - Automatic puzzle detection
 - Year, day, and part identification
+- User authentication status detection
 - Completed puzzle detection
+- Automatic puzzle input retrieval
+- Local puzzle input caching
 
 ## Installation
 
