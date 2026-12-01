@@ -4,6 +4,21 @@
     "version": "0.4.0",
     "description": "Automatically solve Advent of Code puzzles using built-in algorithms.",
     "permissions": ["storage"],
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "action": {
+        "default_title": "Advent of Code Solver",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
     "content_scripts": [
         {
             "matches": ["https://adventofcode.com/*"],
