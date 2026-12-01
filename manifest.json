@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "Advent of Code Solver",
+    "version": "0.1.0",
+    "description": "Automatically solve Advent of Code puzzles using built-in algorithms.",
+    "content_scripts": [
+        {
+            "matches": ["https://adventofcode.com/*"],
+            "js": ["content.js"],
+            "run_at": "document_idle"
+        }
+    ]
+}
