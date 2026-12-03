@@ -1,28 +1,59 @@
-console.log("Advent of Code Solver extension loaded.");
+console.log(messages.EXTENSION_LOADED);
+
+const state = {
+    year: null,
+    day: null,
+    part: null,
+    solverAvailable: false,
+    inputStatus: null,
+    answer: null,
+    executionTime: null,
+    message: null,
+    status: "loading"
+};
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.type === "GET_STATE") {
+        sendResponse(state);
+    }
+});
 
 async function main() {
     const puzzle = detectPuzzle();
 
     if (!puzzle) {
-        console.log("No puzzle detected on the current page.");
-        return;
-    }
+        state.message = messages.NO_PUZZLE;
+        state.status = "warning";
 
-    const user = getCurrentUser();
-
-    if (!user) {
-        console.log("The user is not logged in.");
-        return;
-    }
-
-    if (puzzle.completed) {
-        console.log("Both puzzle parts have already been solved.");
+        console.log(state.message);
         return;
     }
 
     const { year, day, part } = puzzle;
 
-    console.log("Puzzle detected:", {
+    state.year = year;
+    state.day = day;
+    state.part = part;
+
+    const user = getCurrentUser();
+
+    if (!user) {
+        state.message = messages.NOT_LOGGED_IN;
+        state.status = "warning";
+
+        console.log(state.message);
+        return;
+    }
+
+    if (puzzle.completed) {
+        state.message = messages.PUZZLE_COMPLETED;
+        state.status = "success";
+
+        console.log(state.message);
+        return;
+    }
+
+    console.log(messages.PUZZLE_DETECTED, {
         year,
         day,
         part
@@ -31,19 +62,40 @@ async function main() {
     const solver = getSolver(year, day, part);
 
     if (!solver) {
-        console.log("No solver available for this puzzle.");
+        state.message = messages.NO_SOLVER;
+        state.status = "warning";
+
+        console.log(state.message);
         return;
     }
 
-    const input = await getPuzzleInput(year, day, user);
+    state.solverAvailable = true;
 
-    const result = await solver(input);
+    const { input, source } = await getPuzzleInput(year, day, user);
 
-    console.log("Puzzle result:", result);
+    state.inputStatus = source;
 
-    insertAnswer(result);
+    const startTime = performance.now();
+
+    const answer = await solver(input);
+
+    const endTime = performance.now();
+
+    state.answer = String(answer);
+    state.executionTime = endTime - startTime;
+
+    console.log(messages.PUZZLE_ANSWER, answer);
+    console.log(messages.EXECUTION_TIME, state.executionTime, "ms");
+
+    insertAnswer(answer);
+
+    state.message = messages.ANSWER_INSERTED;
+    state.status = "success";
 }
 
 main().catch(error => {
+    state.message = error.message;
+    state.status = "error";
+
     console.error(error);
 });

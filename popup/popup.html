@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advent of Code Solver</title>
+
+    <link rel="stylesheet" href="popup.css">
+
+    <script src="../src/core/messages.js" defer></script>
+    <script src="popup.js" defer></script>
+</head>
+<body>
+    <header>
+        <img src="../assets/logo.svg" alt="Logo">
+
+        <div>
+            <h1>Advent of Code Solver</h1>
+            <span id="version"></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="puzzle-details">
+            <div class="detail">
+                <span>Year</span>
+                <span id="year">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Day</span>
+                <span id="day">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Part</span>
+                <span id="part">-</span>
+            </div>
+        </section>
+
+        <section class="status">
+        <div id="solver-status"></div>
+        <div id="input-status"></div>
+    </section>
+
+        <section class="answer">
+            <span class="label">Puzzle answer</span>
+            <div id="answer">-</div>
+            <span id="execution-time"></span>
+        </section>
+
+        <section id="message"></section>
+    </main>
+
+    <footer>
+        <a href="https://github.com/kormany/advent-of-code-solver"
+        target="_blank"
+        rel="noopener noreferrer">
+            View on GitHub
+        </a>
+    </footer>
+</body>
+</html>

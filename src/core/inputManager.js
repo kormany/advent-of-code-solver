@@ -5,7 +5,7 @@ async function fetchPuzzleInput(year, day) {
 
     if (!response.ok) {
         throw new Error(
-            `Failed to retrieve puzzle input: HTTP ${response.status}`
+            `${messages.INPUT_FETCH_FAILED} (HTTP ${response.status})`
         );
     }
 
@@ -18,8 +18,12 @@ async function getPuzzleInput(year, day, user) {
     const cached = await chrome.storage.local.get(key);
 
     if (cached[key] !== undefined) {
-        console.log("Puzzle input loaded from cache.");
-        return cached[key];
+        console.log(messages.INPUT_CACHED);
+
+        return {
+            input: cached[key],
+            source: "cache"
+        };
     }
 
     const input = await fetchPuzzleInput(year, day);
@@ -28,7 +32,10 @@ async function getPuzzleInput(year, day, user) {
         [key]: input
     });
 
-    console.log("Puzzle input retrieved and cached.");
+    console.log(messages.INPUT_RETRIEVED);
 
-    return input;
+    return {
+        input,
+        source: "server"
+    };
 }
