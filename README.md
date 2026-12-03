@@ -8,7 +8,6 @@ A browser extension that automatically solves [Advent of Code](https://adventofc
     - [Google Chrome (or other Chromium-based browsers)](#google-chrome-or-other-chromium-based-browsers)
     - [Mozilla Firefox](#mozilla-firefox)
 - [Solutions](#solutions)
-    - [2026](#2026)
 - [Disclaimer](#disclaimer)
 - [Privacy](#privacy)
 - [License](#license)
