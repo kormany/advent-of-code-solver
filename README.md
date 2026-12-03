@@ -5,17 +5,33 @@ A browser extension that automatically solves [Advent of Code](https://adventofc
 ## Table of Contents
 
 - [Installation](#installation)
+    - [Google Chrome (or other Chromium-based browsers)](#google-chrome-or-other-chromium-based-browsers)
+    - [Mozilla Firefox](#mozilla-firefox)
 - [Solutions](#solutions)
     - [2026](#2026)
 - [Disclaimer](#disclaimer)
+- [Privacy](#privacy)
+- [License](#license)
 
 ## Installation
 
-1. Clone or download this repository.
-2. Open `chrome://extensions/` in Google Chrome.
-3. Enable **Developer mode**.
-4. Click **Load unpacked**.
-5. Select the project directory.
+Clone or download this repository before proceeding with the installation.
+
+### Google Chrome (or other Chromium-based browsers)
+
+1. Open the browser's extension management page (e.g., `chrome://extensions/` or `edge://extensions/`).
+2. Enable **Developer mode**.
+3. Click **Load unpacked**.
+4. Select the project directory.
+
+### Mozilla Firefox
+
+1. Open `about:debugging`.
+2. Select **This Firefox**.
+3. Click **Load Temporary Add-on**.
+4. Select the `manifest.json` file from the project directory.
+
+**Note:** Temporary Firefox extensions are removed when the browser is restarted.
 
 ## Solutions
 
@@ -30,3 +46,11 @@ A browser extension that automatically solves [Advent of Code](https://adventofc
 This is an unofficial project and is not affiliated with Advent of Code.
 
 The extension is intended for educational purposes, solution comparison, and debugging. Users are encouraged to solve puzzles independently before consulting the provided solutions.
+
+## Privacy
+
+For information about how the extension handles user data, see the [Privacy Policy](PRIVACY.md).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
