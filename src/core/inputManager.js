@@ -1,3 +1,7 @@
+const INPUT_REQUEST_INTERVAL = 5000;
+const INPUT_REQUEST_TIME_KEY = "lastInputRequest";
+const INPUT_REQUEST_LOCK = "advent-of-code-solver-input";
+
 async function fetchPuzzleInput(year, day) {
     const url = `/${year}/day/${day}/input`;
 
@@ -12,30 +16,58 @@ async function fetchPuzzleInput(year, day) {
     return await response.text();
 }
 
+async function waitForInputRequest() {
+    const stored = await chrome.storage.local.get(
+        INPUT_REQUEST_TIME_KEY
+    );
+
+    const lastRequest = stored[INPUT_REQUEST_TIME_KEY] ?? 0;
+
+    const elapsed = Date.now() - lastRequest;
+    const remaining = INPUT_REQUEST_INTERVAL - elapsed;
+
+    if (remaining > 0) {
+        await new Promise(resolve => {
+            setTimeout(resolve, remaining);
+        });
+    }
+
+    await chrome.storage.local.set({
+        [INPUT_REQUEST_TIME_KEY]: Date.now()
+    });
+}
+
 async function getPuzzleInput(year, day, user) {
     const key = `input_${user}_${year}_${day}`;
 
-    const cached = await chrome.storage.local.get(key);
+    return await navigator.locks.request(
+        INPUT_REQUEST_LOCK,
+        async () => {
+            const cached = await chrome.storage.local.get(key);
 
-    if (cached[key] !== undefined) {
-        log(messages.INPUT_CACHED);
+            if (cached[key] !== undefined) {
+                log(messages.INPUT_CACHED);
 
-        return {
-            input: cached[key],
-            source: "cache"
-        };
-    }
+                return {
+                    input: cached[key],
+                    source: "cache"
+                };
+            }
 
-    const input = await fetchPuzzleInput(year, day);
+            await waitForInputRequest();
 
-    await chrome.storage.local.set({
-        [key]: input
-    });
+            const input = await fetchPuzzleInput(year, day);
 
-    log(messages.INPUT_RETRIEVED);
+            await chrome.storage.local.set({
+                [key]: input
+            });
 
-    return {
-        input,
-        source: "server"
-    };
+            log(messages.INPUT_RETRIEVED);
+
+            return {
+                input,
+                source: "server"
+            };
+        }
+    );
 }
