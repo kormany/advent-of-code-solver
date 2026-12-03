@@ -20,6 +20,10 @@ async function getState() {
         throw new Error(messages.NO_ACTIVE_TAB);
     }
 
+    if (!tab.url?.startsWith("https://adventofcode.com/")) {
+        return null;
+    }
+
     return await chrome.tabs.sendMessage(tab.id, {
         type: "GET_STATE"
     });
@@ -72,8 +76,16 @@ function renderState(state) {
 }
 
 async function refreshState() {
+    const message = document.getElementById("message");
+
     try {
         const state = await getState();
+
+        if (!state) {
+            message.textContent = messages.EXTENSION_UNAVAILABLE;
+            message.className = "warning";
+            return;
+        }
 
         renderState(state);
 
@@ -81,8 +93,6 @@ async function refreshState() {
             setTimeout(refreshState, 250);
         }
     } catch (error) {
-        const message = document.getElementById("message");
-
         message.textContent = messages.EXTENSION_UNAVAILABLE;
         message.className = "warning";
 
