@@ -1,6 +1,6 @@
 const defaultSettings = Object.freeze({
     enabled: true,
-    autoInsert: true,
+    autoInsert: false,
     consoleLogging: true,
     overwriteAnswers: false
 });

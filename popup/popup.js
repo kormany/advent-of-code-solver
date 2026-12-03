@@ -73,27 +73,41 @@ function renderState(state) {
         state.message ?? messages.PROCESSING;
 
     message.className = state.status;
+
+    updateSectionVisibility(state);
 }
 
 async function refreshState() {
+    let refreshTimer = null;
+    clearTimeout(refreshTimer);
+
     const message = document.getElementById("message");
 
     try {
         const state = await getState();
 
         if (!state) {
-            message.textContent = messages.EXTENSION_UNAVAILABLE;
+            updateSectionVisibility(null);
+
+            message.textContent =
+                messages.EXTENSION_UNAVAILABLE;
+
             message.className = "warning";
+
             return;
         }
 
         renderState(state);
 
         if (state.status === "loading") {
-            setTimeout(refreshState, 250);
+            refreshTimer = setTimeout(refreshState, 250);
         }
     } catch (error) {
-        message.textContent = messages.EXTENSION_UNAVAILABLE;
+        updateSectionVisibility(null);
+
+        message.textContent =
+            messages.EXTENSION_UNAVAILABLE;
+
         message.className = "warning";
 
         console.error(error);
@@ -137,6 +151,8 @@ settingsButton.addEventListener("click", async () => {
 
             console.error(error);
         }
+    } else {
+        await refreshState();
     }
 });
 
@@ -159,38 +175,7 @@ async function handleSettingsChange() {
         await saveSettings(settings);
 
         showSettingsMessage(
-            `${messages.SETTINGS_SAVED} ${messages.SETTINGS_RELOAD_REQUIRED}`,
-            "success"
-        );
-    } catch (error) {
-        showSettingsMessage(
-            messages.SETTINGS_SAVE_FAILED,
-            "error"
-        );
-
-        console.error(error);
-    }
-}
-
-for (const key of Object.keys(defaultSettings)) {
-    document.getElementById(key).addEventListener(
-        "change",
-        handleSettingsChange
-    );
-}
-
-async function handleSettingsChange() {
-    const settings = {};
-
-    for (const key of Object.keys(defaultSettings)) {
-        settings[key] = document.getElementById(key).checked;
-    }
-
-    try {
-        await saveSettings(settings);
-
-        showSettingsMessage(
-            `${messages.SETTINGS_SAVED} ${messages.SETTINGS_RELOAD_REQUIRED}`,
+            messages.SETTINGS_SAVED,
             "success"
         );
     } catch (error) {
@@ -251,7 +236,7 @@ document.getElementById("reset-settings-button")
             await renderSettings();
 
             showSettingsMessage(
-                `${messages.SETTINGS_RESET} ${messages.SETTINGS_RELOAD_REQUIRED}`,
+                messages.SETTINGS_RESET,
                 "success"
             );
         } catch (error) {
@@ -269,6 +254,24 @@ function showSettingsMessage(text, status) {
 
     message.textContent = text;
     message.className = status;
+}
+
+function updateSectionVisibility(state) {
+    const hasPuzzle = state?.year != null &&
+                      state?.day != null;
+
+    const hasSolver = state?.solverAvailable === true;
+
+    const hasAnswer = state?.answer != null;
+
+    document.getElementById("puzzle-details").hidden =
+        !hasPuzzle;
+
+    document.getElementById("puzzle-status").hidden =
+        !hasSolver;
+
+    document.getElementById("answer-section").hidden =
+        !hasAnswer;
 }
 
 refreshState();

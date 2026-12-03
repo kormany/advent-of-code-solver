@@ -39,6 +39,5 @@ const messages = Object.freeze({
     SETTINGS_LOAD_FAILED: "Failed to load settings.",
     SETTINGS_RESET_FAILED: "Failed to restore default settings.",
     INPUT_CACHE_CLEAR_FAILED: "Failed to clear puzzle input cache.",
-    INPUT_CACHE_CLEAR_CONFIRM: "Are you sure you want to clear the puzzle input cache?",
-    SETTINGS_RELOAD_REQUIRED: "Reload the puzzle page to apply changes."
+    INPUT_CACHE_CLEAR_CONFIRM: "Are you sure you want to clear the puzzle input cache?"
 });

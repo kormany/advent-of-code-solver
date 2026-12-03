@@ -99,10 +99,21 @@ async function main() {
     log(messages.PUZZLE_ANSWER, answer);
     log(messages.EXECUTION_TIME, state.executionTime, "ms");
 
-    if (settings.autoInsert) {
+    const currentSettings = await getSettings();
+
+    if (!currentSettings.enabled) {
+        resetState();
+
+        state.message = messages.EXTENSION_DISABLED;
+        state.status = "warning";
+
+        return;
+    }
+
+    if (currentSettings.autoInsert) {
         const inserted = insertAnswer(
             answer,
-            settings.overwriteAnswers
+            currentSettings.overwriteAnswers
         );
 
         state.message = inserted
@@ -118,9 +129,56 @@ async function main() {
     }
 }
 
-main().catch(error => {
-    state.message = error.message;
-    state.status = "error";
+let processing = false;
+let updatePending = false;
 
-    console.error(error);
+async function refreshPuzzle() {
+    updatePending = true;
+
+    if (processing) {
+        return;
+    }
+
+    processing = true;
+
+    try {
+        while (updatePending) {
+            updatePending = false;
+
+            resetState();
+
+            try {
+                await main();
+            } catch (error) {
+                state.message = error.message;
+                state.status = "error";
+
+                console.error(error);
+            }
+        }
+    } finally {
+        processing = false;
+    }
+}
+
+function resetState() {
+    Object.assign(state, {
+        year: null,
+        day: null,
+        part: null,
+        solverAvailable: false,
+        inputStatus: null,
+        answer: null,
+        executionTime: null,
+        message: null,
+        status: "loading"
+    });
+}
+
+chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName === "local" && changes.settings) {
+        refreshPuzzle();
+    }
 });
+
+refreshPuzzle();
