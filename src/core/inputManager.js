@@ -18,7 +18,7 @@ async function getPuzzleInput(year, day, user) {
     const cached = await chrome.storage.local.get(key);
 
     if (cached[key] !== undefined) {
-        console.log(messages.INPUT_CACHED);
+        log(messages.INPUT_CACHED);
 
         return {
             input: cached[key],
@@ -32,7 +32,7 @@ async function getPuzzleInput(year, day, user) {
         [key]: input
     });
 
-    console.log(messages.INPUT_RETRIEVED);
+    log(messages.INPUT_RETRIEVED);
 
     return {
         input,

@@ -1,5 +1,3 @@
-console.log(messages.EXTENSION_LOADED);
-
 const state = {
     year: null,
     day: null,
@@ -19,13 +17,27 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 async function main() {
+    const settings = await getSettings();
+
+    setLoggingEnabled(settings.consoleLogging);
+
+    log(messages.EXTENSION_LOADED);
+
+    if (!settings.enabled) {
+        state.message = messages.EXTENSION_DISABLED;
+        state.status = "warning";
+
+        log(state.message);
+        return;
+    }
+
     const puzzle = detectPuzzle();
 
     if (!puzzle) {
         state.message = messages.NO_PUZZLE;
         state.status = "warning";
 
-        console.log(state.message);
+        log(state.message);
         return;
     }
 
@@ -41,7 +53,7 @@ async function main() {
         state.message = messages.NOT_LOGGED_IN;
         state.status = "warning";
 
-        console.log(state.message);
+        log(state.message);
         return;
     }
 
@@ -49,11 +61,11 @@ async function main() {
         state.message = messages.PUZZLE_COMPLETED;
         state.status = "success";
 
-        console.log(state.message);
+        log(state.message);
         return;
     }
 
-    console.log(messages.PUZZLE_DETECTED, {
+    log(messages.PUZZLE_DETECTED, {
         year,
         day,
         part
@@ -65,7 +77,7 @@ async function main() {
         state.message = messages.NO_SOLVER;
         state.status = "warning";
 
-        console.log(state.message);
+        log(state.message);
         return;
     }
 
@@ -84,13 +96,26 @@ async function main() {
     state.answer = String(answer);
     state.executionTime = endTime - startTime;
 
-    console.log(messages.PUZZLE_ANSWER, answer);
-    console.log(messages.EXECUTION_TIME, state.executionTime, "ms");
+    log(messages.PUZZLE_ANSWER, answer);
+    log(messages.EXECUTION_TIME, state.executionTime, "ms");
 
-    insertAnswer(answer);
+    if (settings.autoInsert) {
+        const inserted = insertAnswer(
+            answer,
+            settings.overwriteAnswers
+        );
 
-    state.message = messages.ANSWER_INSERTED;
-    state.status = "success";
+        state.message = inserted
+            ? messages.ANSWER_INSERTED
+            : messages.ANSWER_ALREADY_PRESENT;
+
+        state.status = inserted ? "success" : "warning";
+    } else {
+        state.message = messages.ANSWER_CALCULATED;
+        state.status = "success";
+
+        log(state.message);
+    }
 }
 
 main().catch(error => {

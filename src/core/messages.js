@@ -26,7 +26,19 @@ const messages = Object.freeze({
     // Answer
     PUZZLE_ANSWER: "Puzzle answer:",
     ANSWER_INSERTED: "Answer inserted successfully.",
-    ANSWER_FIELD_NOT_FOUND: "Answer field not found."
-});
+    ANSWER_FIELD_NOT_FOUND: "Answer field not found.",
 
-console.log("Messages loaded.", messages);
+        // Settings
+    EXTENSION_DISABLED: "Extension disabled.",
+    ANSWER_CALCULATED: "Answer calculated successfully.",
+    ANSWER_ALREADY_PRESENT: "Answer field is not empty.",
+    SETTINGS_SAVED: "Settings saved successfully.",
+    SETTINGS_RESET: "Default settings restored.",
+    INPUT_CACHE_CLEARED: "Puzzle input cache cleared.",
+    SETTINGS_SAVE_FAILED: "Failed to save settings.",
+    SETTINGS_LOAD_FAILED: "Failed to load settings.",
+    SETTINGS_RESET_FAILED: "Failed to restore default settings.",
+    INPUT_CACHE_CLEAR_FAILED: "Failed to clear puzzle input cache.",
+    INPUT_CACHE_CLEAR_CONFIRM: "Are you sure you want to clear the puzzle input cache?",
+    SETTINGS_RELOAD_REQUIRED: "Reload the puzzle page to apply changes."
+});

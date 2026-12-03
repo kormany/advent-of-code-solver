@@ -26,6 +26,8 @@
             "matches": ["https://adventofcode.com/*"],
             "js": [
                 "src/core/messages.js",
+                "src/core/settingsManager.js",
+                "src/core/logger.js",
                 "src/core/puzzleDetector.js",
                 "src/core/inputManager.js",
                 "src/core/solverRegistry.js",

@@ -9,19 +9,49 @@
     <link rel="stylesheet" href="popup.css">
 
     <script src="../src/core/messages.js" defer></script>
+    <script src="../src/core/settingsManager.js" defer></script>
     <script src="popup.js" defer></script>
 </head>
 <body>
     <header>
         <img src="../assets/logo.svg" alt="Logo">
 
-        <div>
+        <div class="header-title">
             <h1>Advent of Code Solver</h1>
             <span id="version"></span>
         </div>
+
+        <button id="settings-button"
+                class="icon-button"
+                title="Settings"
+                aria-label="Settings"
+                type="button">
+
+            <svg id="settings-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5">
+                <path d="M10 2h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+
+            <svg id="back-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                hidden>
+                <path d="M19 12H5"/>
+                <path d="M12 5L5 12L12 19"/>
+            </svg>
+
+        </button>
     </header>
 
-    <main>
+    <main id="puzzle-view">
         <section class="puzzle-details">
             <div class="detail">
                 <span>Year</span>
@@ -40,9 +70,9 @@
         </section>
 
         <section class="status">
-        <div id="solver-status"></div>
-        <div id="input-status"></div>
-    </section>
+            <div id="solver-status"></div>
+            <div id="input-status"></div>
+        </section>
 
         <section class="answer">
             <span class="label">Puzzle answer</span>
@@ -53,10 +83,59 @@
         <section id="message"></section>
     </main>
 
+    <main id="settings-view" hidden>
+        <section class="settings">
+            <h2>Settings</h2>
+
+            <label class="setting">
+                <span>Extension enabled</span>
+                <input type="checkbox" id="enabled">
+            </label>
+
+            <label class="setting">
+                <span>Automatic answer insertion</span>
+                <input type="checkbox" id="autoInsert">
+            </label>
+
+            <label class="setting">
+                <span>Console logging</span>
+                <input type="checkbox" id="consoleLogging">
+            </label>
+
+            <label class="setting">
+                <span>Overwrite existing answers</span>
+                <input type="checkbox" id="overwriteAnswers">
+            </label>
+        </section>
+
+        <section class="cache">
+            <div class="detail">
+                <span>Cached inputs</span>
+                <span id="cache-count">0</span>
+            </div>
+
+            <button id="clear-cache-button"
+                    class="action-button danger-button"
+                    type="button">
+                Clear input cache
+            </button>
+        </section>
+
+        <section class="settings-actions">
+            <button id="reset-settings-button"
+                    class="action-button"
+                    type="button">
+                Restore default settings
+            </button>
+
+            <div id="settings-message" role="status"></div>
+        </section>
+    </main>
+
     <footer>
         <a href="https://github.com/kormany/advent-of-code-solver"
-        target="_blank"
-        rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
             View on GitHub
         </a>
     </footer>
