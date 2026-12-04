@@ -77,8 +77,9 @@ function renderState(state) {
     updateSectionVisibility(state);
 }
 
+let refreshTimer = null;
+
 async function refreshState() {
-    let refreshTimer = null;
     clearTimeout(refreshTimer);
 
     const message = document.getElementById("message");
@@ -99,9 +100,6 @@ async function refreshState() {
 
         renderState(state);
 
-        if (state.status === "loading") {
-            refreshTimer = setTimeout(refreshState, 250);
-        }
     } catch (error) {
         updateSectionVisibility(null);
 
@@ -111,6 +109,9 @@ async function refreshState() {
         message.className = "warning";
 
         console.error(error);
+
+    } finally {
+        refreshTimer = setTimeout(refreshState, 250);
     }
 }
 

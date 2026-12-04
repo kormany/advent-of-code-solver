@@ -1,12 +1,12 @@
 const messages = Object.freeze({
     // Extension
     EXTENSION_LOADED: "Advent of Code Solver extension loaded.",
-    EXTENSION_UNAVAILABLE: "Extension unavailable on the current page.",
+    EXTENSION_UNAVAILABLE: "Extension not available on this page.",
     NO_ACTIVE_TAB: "No active tab found.",
 
     // Puzzle
     PUZZLE_DETECTED: "Puzzle detected:",
-    NO_PUZZLE: "No puzzle detected on the current page.",
+    NO_PUZZLE: "No puzzle detected on this page.",
     PUZZLE_COMPLETED: "Both puzzle parts have already been solved.",
     NOT_LOGGED_IN: "You are not logged in.",
     PROCESSING: "Processing puzzle...",
@@ -28,7 +28,7 @@ const messages = Object.freeze({
     ANSWER_INSERTED: "Answer inserted successfully.",
     ANSWER_FIELD_NOT_FOUND: "Answer field not found.",
 
-        // Settings
+    // Settings
     EXTENSION_DISABLED: "Extension disabled.",
     ANSWER_CALCULATED: "Answer calculated successfully.",
     ANSWER_ALREADY_PRESENT: "Answer field is not empty.",
