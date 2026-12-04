@@ -2,7 +2,6 @@ const defaultSettings = Object.freeze({
     enabled: true,
     autoInsert: false,
     consoleLogging: true,
-    overwriteAnswers: false
 });
 
 async function getSettings() {

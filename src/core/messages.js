@@ -31,7 +31,6 @@ const messages = Object.freeze({
     // Settings
     EXTENSION_DISABLED: "Extension disabled.",
     ANSWER_CALCULATED: "Answer calculated successfully.",
-    ANSWER_ALREADY_PRESENT: "Answer field is not empty.",
     SETTINGS_SAVED: "Settings saved successfully.",
     SETTINGS_RESET: "Default settings restored.",
     INPUT_CACHE_CLEARED: "Puzzle input cache cleared.",

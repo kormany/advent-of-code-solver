@@ -111,16 +111,10 @@ async function main() {
     }
 
     if (currentSettings.autoInsert) {
-        const inserted = insertAnswer(
-            answer,
-            currentSettings.overwriteAnswers
-        );
+        insertAnswer(answer);
 
-        state.message = inserted
-            ? messages.ANSWER_INSERTED
-            : messages.ANSWER_ALREADY_PRESENT;
-
-        state.status = inserted ? "success" : "warning";
+        state.message = messages.ANSWER_INSERTED;
+        state.status = "success";
     } else {
         state.message = messages.ANSWER_CALCULATED;
         state.status = "success";
