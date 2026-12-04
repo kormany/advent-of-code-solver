@@ -230,26 +230,6 @@ document.getElementById("clear-cache-button")
         }
     });
 
-document.getElementById("reset-settings-button")
-    .addEventListener("click", async () => {
-        try {
-            await resetSettings();
-            await renderSettings();
-
-            showSettingsMessage(
-                messages.SETTINGS_RESET,
-                "success"
-            );
-        } catch (error) {
-            showSettingsMessage(
-                messages.SETTINGS_RESET_FAILED,
-                "error"
-            );
-
-            console.error(error);
-        }
-    });
-
 function showSettingsMessage(text, status) {
     const message = document.getElementById("settings-message");
 

@@ -35,7 +35,7 @@ All puzzle-solving algorithms are executed locally in the user's browser.
 
 ## Data Retention and Removal
 
-Cached puzzle inputs can be removed using the extension's settings interface. User preferences can be restored to their default values at any time.
+Cached puzzle inputs can be removed using the extension's settings interface.
 
 Uninstalling the extension removes its locally stored extension data, subject to the browser's storage behavior.
 

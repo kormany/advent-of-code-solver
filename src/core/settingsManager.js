@@ -22,10 +22,6 @@ async function saveSettings(settings) {
     });
 }
 
-async function resetSettings() {
-    await saveSettings(defaultSettings);
-}
-
 async function getCachedInputKeys() {
     const items = await chrome.storage.local.get(null);
 
