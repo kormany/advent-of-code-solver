@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 7
-// https://adventofcode.com/2015/day/7
-
 (() => {
     function evaluate(input, override) {
         const wires = new Map();

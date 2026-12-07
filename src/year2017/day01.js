@@ -1,6 +1,3 @@
-// Advent of Code 2017 - Day 1
-// https://adventofcode.com/2017/day/1
-
 (() => {
     function solve(input, offset) {
         const digits = input.trim().split('').map(Number);

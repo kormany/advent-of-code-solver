@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 23
-// https://adventofcode.com/2015/day/23
-
 (() => {
     function run(input, initialA) {
         const instructions = input.trim().split(/\r?\n/).map(line => line.replace(',', '').split(' '));

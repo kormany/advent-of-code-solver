@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 8
-// https://adventofcode.com/2015/day/8
-
 registerSolver(2015, 8, 1, function(input) {
     let difference = 0;
     for (const line of input.trim().split(/\r?\n/)) {

@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 14
-// https://adventofcode.com/2015/day/14
-
 (() => {
     function parse(input) {
         return input.trim().split(/\r?\n/).map(line => {

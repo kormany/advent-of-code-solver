@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 6
-// https://adventofcode.com/2015/day/6
-
 (() => {
     function solve(input, brightness) {
         const lights = new Uint32Array(1000 * 1000);

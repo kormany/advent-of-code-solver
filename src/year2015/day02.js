@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 2
-// https://adventofcode.com/2015/day/2
-
 registerSolver(2015, 2, 1, function(input) {
     let total = 0;
     for (const line of input.trim().split(/\r?\n/)) {

@@ -1,6 +1,3 @@
-// Advent of Code 2021 - Day 1
-// https://adventofcode.com/2021/day/1
-
 (() => {
     function countIncreases(input, gap) {
         const depths = input.trim().split(/\s+/).map(Number);

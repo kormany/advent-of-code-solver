@@ -1,6 +1,3 @@
-// Advent of Code 2016 - Day 3
-// https://adventofcode.com/2016/day/3
-
 (() => {
     function valid(sides) {
         const [a, b, c] = sides.slice().sort((a, b) => a - b);

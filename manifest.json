@@ -295,6 +295,7 @@
                 "src/year2025/day11.js",
                 "src/year2025/day12.js",
                 "src/year2026/day01.js",
+                "src/year2026/day02.js",
                 "src/content.js"
             ],
             "run_at": "document_idle"

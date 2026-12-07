@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 25
-// https://adventofcode.com/2015/day/25
-
 registerSolver(2015, 25, 1, function(input) {
     const [, rowText, columnText] = input.match(/row (\d+), column (\d+)/);
     const row = Number(rowText), column = Number(columnText);

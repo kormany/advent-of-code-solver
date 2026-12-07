@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 1
-// https://adventofcode.com/2015/day/1
-
 registerSolver(2015, 1, 1, function(input) {
     let floor = 0;
     for (const step of input.trim()) {

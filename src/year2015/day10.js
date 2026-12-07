@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 10
-// https://adventofcode.com/2015/day/10
-
 (() => {
     function solve(input, rounds) {
         let sequence = input.trim();

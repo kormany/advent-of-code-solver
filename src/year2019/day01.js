@@ -1,6 +1,3 @@
-// Advent of Code 2019 - Day 1
-// https://adventofcode.com/2019/day/1
-
 registerSolver(2019, 1, 1, function(input) {
     return input.trim().split(/\s+/).map(Number).reduce((sum, mass) => sum + Math.floor(mass / 3) - 2, 0);
 });

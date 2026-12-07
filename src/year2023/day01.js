@@ -1,6 +1,3 @@
-// Advent of Code 2023 - Day 1
-// https://adventofcode.com/2023/day/1
-
 (() => {
     const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
     function solve(input, useWords) {

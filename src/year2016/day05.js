@@ -1,5 +1,4 @@
 (() => {
-
     const shifts = [7,12,17,22, 5,9,14,20, 4,11,16,23, 6,10,15,21];
     const constants = Array.from({length:64}, (_, i) => Math.floor(Math.abs(Math.sin(i+1))*2**32) | 0);
     const hex = Array.from({length:256}, (_, value) => value.toString(16).padStart(2, '0'));

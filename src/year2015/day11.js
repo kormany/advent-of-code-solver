@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 11
-// https://adventofcode.com/2015/day/11
-
 (() => {
     function increment(password) {
         const letters = password.split('');

@@ -1,6 +1,3 @@
-// Advent of Code 2018 - Day 1
-// https://adventofcode.com/2018/day/1
-
 registerSolver(2018, 1, 1, function(input) {
     return input.trim().split(/\s+/).map(Number).reduce((sum, change) => sum + change, 0);
 });

@@ -1,6 +1,3 @@
-// Advent of Code 2015 - Day 20
-// https://adventofcode.com/2015/day/20
-
 (() => {
     function solve(input, multiplier, limit) {
         const target = Number(input.trim());
