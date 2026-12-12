@@ -2,7 +2,9 @@
     function solve(input, brightness) {
         const lights = new Uint32Array(1000 * 1000);
         for (const line of input.trim().split(/\r?\n/)) {
-            const [, action, x1, y1, x2, y2] = line.match(/^(turn on|turn off|toggle) (\d+),(\d+) through (\d+),(\d+)$/);
+            const [, action, x1, y1, x2, y2] = line.match(
+                /^(turn on|turn off|toggle) (\d+),(\d+) through (\d+),(\d+)$/
+            );
             for (let y = Number(y1); y <= Number(y2); y++) {
                 for (let x = Number(x1); x <= Number(x2); x++) {
                     const index = y * 1000 + x;
@@ -20,6 +22,12 @@
         }
         return lights.reduce((sum, value) => sum + value, 0);
     }
-    registerSolver(2015, 6, 1, input => solve(input, false));
-    registerSolver(2015, 6, 2, input => solve(input, true));
+
+    registerSolver(2015, 6, 1, function(input) {
+        return solve(input, false);
+    });
+
+    registerSolver(2015, 6, 2, function(input) {
+        return solve(input, true);
+    });
 })();

@@ -14,6 +14,12 @@
         }
         return sequence.length;
     }
-    registerSolver(2015, 10, 1, input => solve(input, 40));
-    registerSolver(2015, 10, 2, input => solve(input, 50));
+
+    registerSolver(2015, 10, 1, function(input) {
+        return solve(input, 40);
+    });
+
+    registerSolver(2015, 10, 2, function(input) {
+        return solve(input, 50);
+    });
 })();
