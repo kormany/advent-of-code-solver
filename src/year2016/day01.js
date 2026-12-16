@@ -1,7 +1,14 @@
 (() => {
     function walk(input, firstRepeat) {
-        const directions = [[0, 1], [1, 0], [0, -1], [-1, 0]];
-        let direction = 0, x = 0, y = 0;
+        const directions = [
+            [0, 1],
+            [1, 0],
+            [0, -1],
+            [-1, 0]
+        ];
+        let direction = 0,
+            x = 0,
+            y = 0;
         const visited = new Set(['0,0']);
         for (const instruction of input.trim().split(/,\s*/)) {
             direction = (direction + (instruction[0] === 'R' ? 1 : 3)) % 4;
@@ -10,7 +17,8 @@
                 x += dx;
                 y += dy;
                 const key = `${x},${y}`;
-                if (firstRepeat && visited.has(key)) return Math.abs(x) + Math.abs(y);
+                if (firstRepeat && visited.has(key))
+                    return Math.abs(x) + Math.abs(y);
                 visited.add(key);
             }
         }
@@ -25,5 +33,4 @@
     registerSolver(2016, 1, 2, function(input) {
         return walk(input, true);
     });
-
 })();

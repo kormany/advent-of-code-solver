@@ -1,9 +1,17 @@
 (() => {
-function parse(input) {
-        return input.trim().split(/\r?\n/).map(line => { const [op, arg] = line.split(' '); return [op, Number(arg)]; });
+    function parse(input) {
+        return input
+            .trim()
+            .split(/\r?\n/)
+            .map(line => {
+                const [op, arg] = line.split(' ');
+                return [op, Number(arg)];
+            });
     }
+
     function run(program, flip = -1) {
-        let pc = 0, acc = 0;
+        let pc = 0,
+            acc = 0;
         const visited = new Set();
         while (pc >= 0 && pc < program.length && !visited.has(pc)) {
             visited.add(pc);
@@ -14,6 +22,7 @@ function parse(input) {
         }
         return { acc, terminated: pc === program.length };
     }
+
     function repair(input) {
         const program = parse(input);
         for (let i = 0; i < program.length; i++) {
@@ -24,6 +33,11 @@ function parse(input) {
         throw new Error('No repair found.');
     }
 
-    registerSolver(2020, 8, 1, input => run(parse(input)).acc);
-    registerSolver(2020, 8, 2, repair);
+    registerSolver(2020, 8, 1, function(input) {
+        return run(parse(input)).acc;
+    });
+
+    registerSolver(2020, 8, 2, function(input) {
+        return repair(input);
+    });
 })();

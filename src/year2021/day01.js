@@ -7,6 +7,12 @@
         }
         return count;
     }
-    registerSolver(2021, 1, 1, input => countIncreases(input, 1));
-    registerSolver(2021, 1, 2, input => countIncreases(input, 3));
+
+    registerSolver(2021, 1, 1, function(input) {
+        return countIncreases(input, 1);
+    });
+
+    registerSolver(2021, 1, 2, function(input) {
+        return countIncreases(input, 3);
+    });
 })();

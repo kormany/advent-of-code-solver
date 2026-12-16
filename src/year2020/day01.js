@@ -7,6 +7,7 @@ registerSolver(2020, 1, 1, function(input) {
     }
     throw new Error('No matching pair');
 });
+
 registerSolver(2020, 1, 2, function(input) {
     const numbers = input.trim().split(/\s+/).map(Number);
     for (let i = 0; i < numbers.length; i++) {

@@ -8,7 +8,9 @@
                 const letter = line[column];
                 counts.set(letter, (counts.get(letter) || 0) + 1);
             }
-            const sorted = [...counts].sort((a,b) => leastCommon ? a[1]-b[1] : b[1]-a[1]);
+            const sorted = [...counts].sort((a, b) =>
+                leastCommon ? a[1] - b[1] : b[1] - a[1]
+            );
             message += sorted[0][0];
         }
         return message;
@@ -21,5 +23,4 @@
     registerSolver(2016, 6, 2, function(input) {
         return decode(input, true);
     });
-
 })();

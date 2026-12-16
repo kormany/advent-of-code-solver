@@ -23,5 +23,4 @@
     registerSolver(2017, 6, 2, function(input) {
         return redistribute(input)[1];
     });
-
 })();

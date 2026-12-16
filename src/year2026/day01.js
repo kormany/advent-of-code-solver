@@ -1,4 +1,4 @@
-registerSolver(2026, 1, 1, function (input) {
+registerSolver(2026, 1, 1, function(input) {
     const idFrequencies = new Map();
     const ids = input.trim().split(/\r?\n/).map(Number);
 
@@ -26,7 +26,7 @@ registerSolver(2026, 1, 1, function (input) {
     return mostFrequent[0] * secondMostFrequent[0] * thirdMostFrequent[0];
 });
 
-registerSolver(2026, 1, 2, function (input) {
+registerSolver(2026, 1, 2, function(input) {
     const idFrequencies = new Map();
     const ids = input.trim().split(/\r?\n/).map(Number);
 

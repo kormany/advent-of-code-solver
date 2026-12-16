@@ -1,5 +1,5 @@
 (() => {
-function solve(input, countClicks) {
+    function solve(input, countClicks) {
         let position = 50;
         let zeros = 0;
         for (const line of input.trim().split(/\r?\n/)) {
@@ -13,6 +13,12 @@ function solve(input, countClicks) {
         }
         return zeros;
     }
-    registerSolver(2025, 1, 1, input => solve(input, false));
-    registerSolver(2025, 1, 2, input => solve(input, true));
+
+    registerSolver(2025, 1, 1, function(input) {
+        return solve(input, false);
+    });
+
+    registerSolver(2025, 1, 2, function(input) {
+        return solve(input, true);
+    });
 })();

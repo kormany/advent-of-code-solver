@@ -1,5 +1,5 @@
 (() => {
-function sizes(input) {
+    function sizes(input) {
         const path = [];
         const totals = new Map([['/', 0]]);
         const files = new Set();
@@ -21,6 +21,16 @@ function sizes(input) {
         return totals;
     }
 
-    registerSolver(2022, 7, 1, input => [...sizes(input).values()].filter(n => n <= 100000).reduce((a,b) => a+b, 0));
-    registerSolver(2022, 7, 2, input => { const totals = sizes(input); return Math.min(...[...totals.values()].filter(n => n >= totals.get("/") - 40000000)); });
+    registerSolver(2022, 7, 1, function(input) {
+        return [...sizes(input).values()]
+            .filter(n => n <= 100000)
+            .reduce((a, b) => a + b, 0);
+    });
+
+    registerSolver(2022, 7, 2, function(input) {
+        const totals = sizes(input);
+        return Math.min(
+            ...[...totals.values()].filter(n => n >= totals.get('/') - 40000000)
+        );
+    });
 })();

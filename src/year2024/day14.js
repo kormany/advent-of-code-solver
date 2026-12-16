@@ -7,9 +7,10 @@
     }
 
     function parseRobots(input) {
-        return input.trim().split(/\r?\n/).map(line =>
-            line.match(/-?\d+/g).map(Number)
-        );
+        return input
+            .trim()
+            .split(/\r?\n/)
+            .map(line => line.match(/-?\d+/g).map(Number));
     }
 
     function getPositions(robots, seconds) {
@@ -33,16 +34,12 @@
                 continue;
             }
 
-            const quadrant =
-                (x > middleX ? 1 : 0) +
-                (y > middleY ? 2 : 0);
+            const quadrant = (x > middleX ? 1 : 0) + (y > middleY ? 2 : 0);
 
             quadrants[quadrant]++;
         }
 
-        return quadrants.reduce((product, count) =>
-            product * count, 1
-        );
+        return quadrants.reduce((product, count) => product * count, 1);
     }
 
     function solvePart2(input) {
@@ -90,6 +87,11 @@
         return bestTime;
     }
 
-    registerSolver(2024, 14, 1, solvePart1);
-    registerSolver(2024, 14, 2, solvePart2);
+    registerSolver(2024, 14, 1, function(input) {
+        return solvePart1(input);
+    });
+
+    registerSolver(2024, 14, 2, function(input) {
+        return solvePart2(input);
+    });
 })();

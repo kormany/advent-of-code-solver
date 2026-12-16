@@ -1,17 +1,13 @@
 (() => {
-    const shifts = [
-        7, 12, 17, 22,
-        5, 9, 14, 20,
-        4, 11, 16, 23,
-        6, 10, 15, 21
-    ];
+    const shifts = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
 
-    const constants = Array.from({ length: 64 }, (_, i) =>
-        Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32) | 0
+    const constants = Array.from(
+        { length: 64 },
+        (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32) | 0
     );
 
     const hex = Array.from({ length: 256 }, (_, value) =>
-        value.toString(16).padStart(2, "0")
+        value.toString(16).padStart(2, '0')
     );
 
     const singleBlock = new Int32Array(16);
@@ -58,10 +54,9 @@
                 }
 
                 const sum = (a + f + constants[i] + words[offset + g]) | 0;
-                const shift = shifts[Math.floor(i / 16) * 4 + i % 4];
+                const shift = shifts[Math.floor(i / 16) * 4 + (i % 4)];
 
-                const rotated =
-                    (sum << shift) | (sum >>> (32 - shift));
+                const rotated = (sum << shift) | (sum >>> (32 - shift));
 
                 const oldD = d;
 
@@ -78,16 +73,15 @@
         }
 
         function wordHex(word) {
-            return hex[word & 255] +
+            return (
+                hex[word & 255] +
                 hex[(word >>> 8) & 255] +
                 hex[(word >>> 16) & 255] +
-                hex[word >>> 24];
+                hex[word >>> 24]
+            );
         }
 
-        return wordHex(a0) +
-            wordHex(b0) +
-            wordHex(c0) +
-            wordHex(d0);
+        return wordHex(a0) + wordHex(b0) + wordHex(c0) + wordHex(d0);
     }
 
     async function findKey(input, rounds) {
@@ -143,6 +137,11 @@
         }
     }
 
-    registerSolver(2016, 14, 1, input => findKey(input, 1));
-    registerSolver(2016, 14, 2, input => findKey(input, 2017));
+    registerSolver(2016, 14, 1, function(input) {
+        return findKey(input, 1);
+    });
+
+    registerSolver(2016, 14, 2, function(input) {
+        return findKey(input, 2017);
+    });
 })();

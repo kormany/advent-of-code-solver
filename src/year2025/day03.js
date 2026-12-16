@@ -1,5 +1,5 @@
 (() => {
-function solve(input, digits) {
+    function solve(input, digits) {
         let total = 0n;
         for (const bank of input.trim().split(/\r?\n/)) {
             let start = 0;
@@ -16,6 +16,12 @@ function solve(input, digits) {
         }
         return total;
     }
-    registerSolver(2025, 3, 1, input => solve(input, 2));
-    registerSolver(2025, 3, 2, input => solve(input, 12));
+
+    registerSolver(2025, 3, 1, function(input) {
+        return solve(input, 2);
+    });
+
+    registerSolver(2025, 3, 2, function(input) {
+        return solve(input, 12);
+    });
 })();

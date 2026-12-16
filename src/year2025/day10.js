@@ -1,13 +1,20 @@
 (() => {
-function parse(line) {
+    function parse(line) {
         return {
             lights: line.match(/\[([^\]]+)\]/)[1],
-            buttons: [...line.matchAll(/\(([^)]+)\)/g)].map(m => m[1].split(',').map(Number)),
-            targets: line.match(/\{([^}]+)\}/)[1].split(',').map(Number)
+            buttons: [...line.matchAll(/\(([^)]+)\)/g)].map(m =>
+                m[1].split(',').map(Number)
+            ),
+            targets: line
+                .match(/\{([^}]+)\}/)[1]
+                .split(',')
+                .map(Number)
         };
     }
+
     function subsets(buttons, length) {
         const groups = new Map();
+
         function visit(index, counts, presses) {
             if (index === buttons.length) {
                 const parity = counts.map(n => n % 2).join('');
@@ -20,27 +27,31 @@ function parse(line) {
             visit(index + 1, counts, presses + 1);
             for (const i of buttons[index]) counts[i]--;
         }
+
         visit(0, Array(length).fill(0), 0);
         return groups;
     }
-    registerSolver(2025, 10, 1, input => {
+
+    registerSolver(2025, 10, 1, function(input) {
         let total = 0;
         for (const line of input.trim().split(/\r?\n/)) {
             const { lights, buttons } = parse(line);
-            const parity = [...lights].map(c => c === '#' ? 1 : 0).join('');
+            const parity = [...lights].map(c => (c === '#' ? 1 : 0)).join('');
             const options = subsets(buttons, lights.length).get(parity) ?? [];
-            if (!options.length) throw new Error('No light configuration found.');
+            if (!options.length)
+                throw new Error('No light configuration found.');
             total += Math.min(...options.map(option => option.presses));
         }
         return total;
     });
-    registerSolver(2025, 10, 2, input => {
+
+    registerSolver(2025, 10, 2, function(input) {
         let total = 0;
         for (const line of input.trim().split(/\r?\n/)) {
             const { buttons, targets } = parse(line);
             const groups = subsets(buttons, targets.length);
             const memo = new Map();
-            // Split each button count into its odd bit and twice the remaining count.
+
             function minimum(remaining) {
                 if (remaining.every(n => n === 0)) return 0;
                 const key = remaining.join(',');
@@ -55,8 +66,10 @@ function parse(line) {
                 memo.set(key, best);
                 return best;
             }
+
             const result = minimum(targets);
-            if (!Number.isFinite(result)) throw new Error('No joltage configuration found.');
+            if (!Number.isFinite(result))
+                throw new Error('No joltage configuration found.');
             total += result;
         }
         return total;

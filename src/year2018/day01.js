@@ -1,6 +1,11 @@
 registerSolver(2018, 1, 1, function(input) {
-    return input.trim().split(/\s+/).map(Number).reduce((sum, change) => sum + change, 0);
+    return input
+        .trim()
+        .split(/\s+/)
+        .map(Number)
+        .reduce((sum, change) => sum + change, 0);
 });
+
 registerSolver(2018, 1, 2, function(input) {
     const changes = input.trim().split(/\s+/).map(Number);
     const seen = new Set([0]);
