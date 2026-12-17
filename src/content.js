@@ -1,3 +1,11 @@
+import { messages } from './core/messages.js';
+import { getSettings } from './core/settingsManager.js';
+import { log, setLoggingEnabled } from './core/logger.js';
+import { detectPuzzle, getCurrentUser } from './core/puzzleDetector.js';
+import { getPuzzleInput } from './core/inputManager.js';
+import { getSolver } from './core/solverRegistry.js';
+import { insertAnswer } from './core/answerManager.js';
+
 const state = {
     year: null,
     day: null,
@@ -9,12 +17,6 @@ const state = {
     message: null,
     status: "loading"
 };
-
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    if (message.type === "GET_STATE") {
-        sendResponse(state);
-    }
-});
 
 async function main() {
     const settings = await getSettings();
@@ -169,10 +171,18 @@ function resetState() {
     });
 }
 
-chrome.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName === "local" && changes.settings) {
-        refreshPuzzle();
-    }
-});
+export function start() {
+    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+        if (message.type === "GET_STATE") {
+            sendResponse(state);
+        }
+    });
 
-refreshPuzzle();
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+        if (areaName === "local" && changes.settings) {
+            refreshPuzzle();
+        }
+    });
+
+    refreshPuzzle();
+}

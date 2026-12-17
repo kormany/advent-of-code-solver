@@ -1,4 +1,4 @@
-registerSolver(2020, 1, 1, function(input) {
+export function part1(input) {
     const numbers = input.trim().split(/\s+/).map(Number);
     const seen = new Set();
     for (const number of numbers) {
@@ -6,9 +6,9 @@ registerSolver(2020, 1, 1, function(input) {
         seen.add(number);
     }
     throw new Error('No matching pair');
-});
+}
 
-registerSolver(2020, 1, 2, function(input) {
+export function part2(input) {
     const numbers = input.trim().split(/\s+/).map(Number);
     for (let i = 0; i < numbers.length; i++) {
         const seen = new Set();
@@ -19,4 +19,4 @@ registerSolver(2020, 1, 2, function(input) {
         }
     }
     throw new Error('No matching triple');
-});
+}

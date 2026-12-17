@@ -1,4 +1,7 @@
-function insertAnswer(answer) {
+import { messages } from './messages.js';
+import { log } from './logger.js';
+
+export function insertAnswer(answer) {
     const answerField = document.querySelector('input[name="answer"]');
 
     if (!answerField) {

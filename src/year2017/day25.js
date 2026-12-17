@@ -1,4 +1,4 @@
-registerSolver(2017, 25, 1, function(input) {
+export function part1(input) {
     const sections = input
         .trim()
         .replace(/\r/g, '')
@@ -36,4 +36,4 @@ registerSolver(2017, 25, 1, function(input) {
         state = action.next;
     }
     return ones.size;
-});
+}

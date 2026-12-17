@@ -1,4 +1,4 @@
-registerSolver(2018, 25, 1, function(input) {
+export function part1(input) {
     const points = input
         .trim()
         .split(/\r?\n/)
@@ -22,4 +22,4 @@ registerSolver(2018, 25, 1, function(input) {
             if (distance <= 3) parent[root(i)] = root(j);
         }
     return new Set(points.map((_, i) => root(i))).size;
-});
+}

@@ -1,12 +1,12 @@
-registerSolver(2018, 1, 1, function(input) {
+export function part1(input) {
     return input
         .trim()
         .split(/\s+/)
         .map(Number)
         .reduce((sum, change) => sum + change, 0);
-});
+}
 
-registerSolver(2018, 1, 2, function(input) {
+export function part2(input) {
     const changes = input.trim().split(/\s+/).map(Number);
     const seen = new Set([0]);
     let frequency = 0;
@@ -15,4 +15,4 @@ registerSolver(2018, 1, 2, function(input) {
         if (seen.has(frequency)) return frequency;
         seen.add(frequency);
     }
-});
+}

@@ -1,12 +1,12 @@
-registerSolver(2019, 1, 1, function(input) {
+export function part1(input) {
     return input
         .trim()
         .split(/\s+/)
         .map(Number)
         .reduce((sum, mass) => sum + Math.floor(mass / 3) - 2, 0);
-});
+}
 
-registerSolver(2019, 1, 2, function(input) {
+export function part2(input) {
     let total = 0;
     for (const mass of input.trim().split(/\s+/).map(Number)) {
         let fuel = Math.floor(mass / 3) - 2;
@@ -16,4 +16,4 @@ registerSolver(2019, 1, 2, function(input) {
         }
     }
     return total;
-});
+}

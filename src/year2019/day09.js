@@ -1,18 +1,10 @@
-(() => {
-    function diagnostic(input, mode) {
-        const computer = new Aoc2019Intcode(input);
-        computer.input.push(mode);
-        return computer.drain().at(-1);
-    }
+import { Intcode } from './intcode.js';
 
-    const part1 = input => diagnostic(input, 1);
-    const part2 = input => diagnostic(input, 2);
+function diagnostic(input, mode) {
+    const computer = new Intcode(input);
+    computer.input.push(mode);
+    return computer.drain().at(-1);
+}
 
-    registerSolver(2019, 9, 1, function(input) {
-        return part1(input);
-    });
-
-    registerSolver(2019, 9, 2, function(input) {
-        return part2(input);
-    });
-})();
+export const part1 = input => diagnostic(input, 1);
+export const part2 = input => diagnostic(input, 2);

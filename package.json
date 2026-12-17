@@ -1,0 +1,13 @@
+{
+    "name": "advent-of-code-solver",
+    "version": "1.2.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node build.mjs",
+        "test": "npm run build && node --test"
+    },
+    "devDependencies": {
+        "esbuild": "0.28.2"
+    }
+}

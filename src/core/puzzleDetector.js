@@ -1,4 +1,4 @@
-function detectPuzzle() {
+export function detectPuzzle() {
     const match = window.location.pathname.match(
         /^\/(\d{4})\/day\/(\d+)\/?$/
     );
@@ -27,7 +27,7 @@ function detectPuzzle() {
     };
 }
 
-function getCurrentUser() {
+export function getCurrentUser() {
     const userElement = document.querySelector("header .user");
 
     return userElement?.firstChild?.textContent?.trim() || null;

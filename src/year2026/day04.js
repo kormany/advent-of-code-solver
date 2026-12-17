@@ -1,38 +1,36 @@
-(() => {
-    function calculateShortestInstructionLength(line) {
-        for (let i = 1; i < line.length; i++) {
-            const pattern = new Array(i).fill('?');
-            let isShortest = true;
+function calculateShortestInstructionLength(line) {
+    for (let i = 1; i < line.length; i++) {
+        const pattern = new Array(i).fill('?');
+        let isShortest = true;
 
-            for (let j = 0; i * j < line.length; j++) {
-                for (let k = 0; k < i && i * j + k < line.length; k++) {
-                    if (line[i * j + k] === '?') continue;
-                    if (pattern[k] === '?') pattern[k] = line[i * j + k];
-                    else if (pattern[k] !== line[i * j + k]) isShortest = false;
-                }
-            }
-
-            if (isShortest) {
-                return pattern.length;
+        for (let j = 0; i * j < line.length; j++) {
+            for (let k = 0; k < i && i * j + k < line.length; k++) {
+                if (line[i * j + k] === '?') continue;
+                if (pattern[k] === '?') pattern[k] = line[i * j + k];
+                else if (pattern[k] !== line[i * j + k]) isShortest = false;
             }
         }
 
-        return line.length;
+        if (isShortest) {
+            return pattern.length;
+        }
     }
 
-    registerSolver(2026, 4, 1, function(input) {
-        const lines = input.trim().split(/\r?\n/);
-        let sumInstructions = 0;
+    return line.length;
+}
 
-        for (let line of lines) {
-            sumInstructions += calculateShortestInstructionLength(line);
-        }
+export function part1(input) {
+    const lines = input.trim().split(/\r?\n/);
+    let sumInstructions = 0;
 
-        return sumInstructions;
-    });
+    for (let line of lines) {
+        sumInstructions += calculateShortestInstructionLength(line);
+    }
 
-    registerSolver(2026, 4, 2, function(input) {
-        let line = input.replace(/\s/g, '');
-        return calculateShortestInstructionLength(line);
-    });
-})();
+    return sumInstructions;
+}
+
+export function part2(input) {
+    let line = input.replace(/\s/g, '');
+    return calculateShortestInstructionLength(line);
+}

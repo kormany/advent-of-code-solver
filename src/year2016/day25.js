@@ -1,4 +1,4 @@
-registerSolver(2016, 25, 1, function(input) {
+export function part1(input) {
     const code = input
         .trim()
         .split(/\r?\n/)
@@ -37,4 +37,4 @@ registerSolver(2016, 25, 1, function(input) {
     }
 
     for (let a = 1; ; a++) if (valid(a)) return a;
-});
+}

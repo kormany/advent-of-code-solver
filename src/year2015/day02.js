@@ -1,4 +1,4 @@
-registerSolver(2015, 2, 1, function(input) {
+export function part1(input) {
     let total = 0;
     for (const line of input.trim().split(/\r?\n/)) {
         const [l, w, h] = line.split('x').map(Number);
@@ -6,13 +6,13 @@ registerSolver(2015, 2, 1, function(input) {
         total += 2 * (sides[0] + sides[1] + sides[2]) + Math.min(...sides);
     }
     return total;
-});
+}
 
-registerSolver(2015, 2, 2, function(input) {
+export function part2(input) {
     let total = 0;
     for (const line of input.trim().split(/\r?\n/)) {
         const [a, b, c] = line.split('x').map(Number).sort((a, b) => a - b);
         total += 2 * (a + b) + a * b * c;
     }
     return total;
-});
+}

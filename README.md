@@ -7,6 +7,7 @@ A browser extension that automatically solves [Advent of Code](https://adventofc
 - [Installation](#installation)
     - [Google Chrome (or other Chromium-based browsers)](#google-chrome-or-other-chromium-based-browsers)
     - [Mozilla Firefox](#mozilla-firefox)
+- [Development](#development)
 - [Solutions](#solutions)
 - [Disclaimer](#disclaimer)
 - [Privacy](#privacy)
@@ -14,7 +15,15 @@ A browser extension that automatically solves [Advent of Code](https://adventofc
 
 ## Installation
 
-Clone or download this repository before proceeding with the installation.
+Clone or download this repository. Install Node.js and run these commands
+from the project directory:
+
+```sh
+npm ci
+npm run build
+```
+
+The build produces `dist/content.js` and `dist/popup.js`.
 
 ### Google Chrome (or other Chromium-based browsers)
 
@@ -31,6 +40,25 @@ Clone or download this repository before proceeding with the installation.
 4. Select the `manifest.json` file from the project directory.
 
 **Note:** Temporary Firefox extensions are removed when the browser is restarted.
+
+## Development
+
+Each day's solutions live in `src/yearYYYY/dayDD.js`. Export `part1` and
+`part2` as functions accepting the puzzle input. The final day's file may
+export only `part1`.
+
+```js
+export function part1(input) {
+    return input.trim().length;
+}
+```
+
+The build discovers these files automatically and registers all exported
+parts. No manifest changes are required when adding a solver.
+
+Run `npm run build` after modifying source files, then reload the extension in
+the browser. Run `npm test` to build and execute the automated integration
+tests. The generated bundles and source maps in `dist/` are not committed.
 
 ## Solutions
 

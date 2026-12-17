@@ -1,10 +1,10 @@
-const defaultSettings = Object.freeze({
+export const defaultSettings = Object.freeze({
     enabled: true,
     autoInsert: false,
     consoleLogging: true,
 });
 
-async function getSettings() {
+export async function getSettings() {
     const { settings } = await chrome.storage.local.get("settings");
 
     return {
@@ -13,7 +13,7 @@ async function getSettings() {
     };
 }
 
-async function saveSettings(settings) {
+export async function saveSettings(settings) {
     await chrome.storage.local.set({
         settings: {
             ...defaultSettings,
@@ -22,7 +22,7 @@ async function saveSettings(settings) {
     });
 }
 
-async function getCachedInputKeys() {
+export async function getCachedInputKeys() {
     const items = await chrome.storage.local.get(null);
 
     return Object.keys(items).filter(
@@ -30,7 +30,7 @@ async function getCachedInputKeys() {
     );
 }
 
-async function clearInputCache() {
+export async function clearInputCache() {
     const keys = await getCachedInputKeys();
 
     await chrome.storage.local.remove(keys);

@@ -1,4 +1,4 @@
-const messages = Object.freeze({
+export const messages = Object.freeze({
     // Extension
     EXTENSION_LOADED: "Advent of Code Solver extension loaded.",
     EXTENSION_UNAVAILABLE: "Extension not available on this page.",

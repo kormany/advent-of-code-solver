@@ -1,3 +1,6 @@
+import { messages } from './messages.js';
+import { log } from './logger.js';
+
 const INPUT_REQUEST_INTERVAL = 5000;
 const INPUT_REQUEST_TIME_KEY = "lastInputRequest";
 const INPUT_REQUEST_LOCK = "advent-of-code-solver-input";
@@ -37,7 +40,7 @@ async function waitForInputRequest() {
     });
 }
 
-async function getPuzzleInput(year, day, user) {
+export async function getPuzzleInput(year, day, user) {
     const key = `input_${user}_${year}_${day}`;
 
     return await navigator.locks.request(

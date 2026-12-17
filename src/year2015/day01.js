@@ -1,12 +1,12 @@
-registerSolver(2015, 1, 1, function(input) {
+export function part1(input) {
     let floor = 0;
     for (const step of input.trim()) {
         floor += step === '(' ? 1 : -1;
     }
     return floor;
-});
+}
 
-registerSolver(2015, 1, 2, function(input) {
+export function part2(input) {
     let floor = 0;
     const steps = input.trim();
     for (let i = 0; i < steps.length; i++) {
@@ -14,4 +14,4 @@ registerSolver(2015, 1, 2, function(input) {
         if (floor === -1) return i + 1;
     }
     throw new Error('Basement was never reached.');
-});
+}

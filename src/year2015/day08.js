@@ -1,4 +1,4 @@
-registerSolver(2015, 8, 1, function(input) {
+export function part1(input) {
     let difference = 0;
     for (const line of input.trim().split(/\r?\n/)) {
         const decoded = line.slice(1, -1)
@@ -6,12 +6,12 @@ registerSolver(2015, 8, 1, function(input) {
         difference += line.length - decoded.length;
     }
     return difference;
-});
+}
 
-registerSolver(2015, 8, 2, function(input) {
+export function part2(input) {
     let difference = 0;
     for (const line of input.trim().split(/\r?\n/)) {
         difference += 2 + (line.match(/["\\]/g) || []).length;
     }
     return difference;
-});
+}

@@ -1,3 +1,9 @@
+import { messages } from '../src/core/messages.js';
+import {
+    defaultSettings, getSettings, saveSettings,
+    getCachedInputKeys, clearInputCache
+} from '../src/core/settingsManager.js';
+
 document.getElementById("version").textContent =
     `v${chrome.runtime.getManifest().version}`;
 

@@ -1,4 +1,4 @@
-registerSolver(2026, 3, 1, function(input) {
+export function part1(input) {
     input = input
         .trim()
         .split(/\r?\n/)
@@ -25,9 +25,9 @@ registerSolver(2026, 3, 1, function(input) {
     }
 
     return sumSquares;
-});
+}
 
-registerSolver(2026, 3, 2, function(input) {
+export function part2(input) {
     input = input
         .trim()
         .split(/\r?\n/)
@@ -57,4 +57,4 @@ registerSolver(2026, 3, 2, function(input) {
     }
 
     return sumSquares;
-});
+}
