@@ -7,6 +7,7 @@ A browser extension that automatically solves [Advent of Code](https://adventofc
 - [Installation](#installation)
     - [Google Chrome (or other Chromium-based browsers)](#google-chrome-or-other-chromium-based-browsers)
     - [Mozilla Firefox](#mozilla-firefox)
+    - [Build from source](#build-from-source)
 - [Development](#development)
 - [Solutions](#solutions)
 - [Disclaimer](#disclaimer)
@@ -15,31 +16,32 @@ A browser extension that automatically solves [Advent of Code](https://adventofc
 
 ## Installation
 
-Clone or download this repository. Install Node.js and run these commands
-from the project directory:
+Download the extension ZIP from the [latest release](https://github.com/kormany/advent-of-code-solver/releases/latest) and extract it. No build or additional dependencies required.
+
+### Google Chrome (or other Chromium-based browsers)
+
+1. Open `chrome://extensions`.
+2. Enable Developer mode.
+3. Click Load unpacked.
+4. Select the extracted directory.
+
+### Mozilla Firefox
+
+1. Open `about:debugging`.
+2. Select This Firefox.
+3. Click Load Temporary Add-on.
+4. Select the `manifest.json` file.
+
+### Build from source
+
+Clone the repository and run:
 
 ```sh
 npm ci
 npm run build
 ```
 
-The build produces `dist/content.js` and `dist/popup.js`.
-
-### Google Chrome (or other Chromium-based browsers)
-
-1. Open the browser's extension management page (e.g., `chrome://extensions/` or `edge://extensions/`).
-2. Enable **Developer mode**.
-3. Click **Load unpacked**.
-4. Select the project directory.
-
-### Mozilla Firefox
-
-1. Open `about:debugging`.
-2. Select **This Firefox**.
-3. Click **Load Temporary Add-on**.
-4. Select the `manifest.json` file from the project directory.
-
-**Note:** Temporary Firefox extensions are removed when the browser is restarted.
+Load the project directory using the instructions above.
 
 ## Development
 
