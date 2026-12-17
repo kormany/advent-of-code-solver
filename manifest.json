@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Advent of Code Solver",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Automatically solve Advent of Code puzzles using built-in algorithms.",
     "permissions": ["storage"],
     "host_permissions": ["https://adventofcode.com/*"],
@@ -297,6 +297,15 @@
                 "src/year2026/day01.js",
                 "src/year2026/day02.js",
                 "src/year2026/day03.js",
+                "src/year2026/day04.js",
+                "src/year2026/day05.js",
+                "src/year2026/day06.js",
+                "src/year2026/day07.js",
+                "src/year2026/day08.js",
+                "src/year2026/day09.js",
+                "src/year2026/day10.js",
+                "src/year2026/day11.js",
+                "src/year2026/day12.js",
                 "src/content.js"
             ],
             "run_at": "document_idle"
