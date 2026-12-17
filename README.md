@@ -43,22 +43,12 @@ The build produces `dist/content.js` and `dist/popup.js`.
 
 ## Development
 
-Each day's solutions live in `src/yearYYYY/dayDD.js`. Export `part1` and
-`part2` as functions accepting the puzzle input. The final day's file may
-export only `part1`.
+Solutions are stored in `src/yearYYYY/dayDD.js` and export `part1` and/or `part2`. All solutions are discovered and registered automatically during the build.
 
-```js
-export function part1(input) {
-    return input.trim().length;
-}
-```
+- `npm run build` – Build the extension.
+- `npm test` – Build and run automated tests.
 
-The build discovers these files automatically and registers all exported
-parts. No manifest changes are required when adding a solver.
-
-Run `npm run build` after modifying source files, then reload the extension in
-the browser. Run `npm test` to build and execute the automated integration
-tests. The generated bundles and source maps in `dist/` are not committed.
+Reload the extension after rebuilding. Generated files in `dist/` are not tracked by Git.
 
 ## Solutions
 
